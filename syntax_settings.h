@@ -24,18 +24,14 @@ struct SyntaxDefinition {
     QVector<HighlightRule> rules;
 };
 
-// ============================================================
-// Strategy Interface
-// ============================================================
+//interface
 class ISettingsLoader {
 public:
     virtual ~ISettingsLoader() = default;
     virtual QVector<SyntaxDefinition> load(const QString& filePath) = 0;
 };
 
-// ============================================================
-// Concrete Strategy: XML Loader
-// ============================================================
+//xml loader
 class XmlSettingsLoader : public ISettingsLoader {
 public:
     QVector<SyntaxDefinition> load(const QString& filePath) override {
@@ -78,7 +74,6 @@ public:
                     }
                     if (attrs.hasAttribute("font_weight")) {
                         int w = attrs.value("font_weight").toInt();
-                        // Support both Qt5-style (75 = Bold) and CSS/Qt6-style (700 = Bold)
                         if (w >= 75 && w < 100) {
                             currentRule.format.setFontWeight(QFont::Bold);
                         } else if (w >= 600) {
@@ -105,9 +100,6 @@ public:
     }
 };
 
-// ============================================================
-// Context Class (uses any ISettingsLoader strategy)
-// ============================================================
 class SettingsManager {
 public:
     explicit SettingsManager(std::unique_ptr<ISettingsLoader> strategy)
@@ -138,4 +130,4 @@ private:
     QVector<SyntaxDefinition> syntaxes_;
 };
 
-#endif // SYNTAX_SETTINGS_H
+#endif

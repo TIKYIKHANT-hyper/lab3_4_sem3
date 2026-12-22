@@ -26,4 +26,4 @@ private:
     QVector<HighlightRule> rules_;
 };
 
-#endif // HIGHLIGHTER_H
+#endif

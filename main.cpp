@@ -34,9 +34,7 @@
 #include <QVBoxLayout>
 #include <memory>
 
-// ============================================================
-// CodeEditor: QPlainTextEdit with file path & title metadata
-// ============================================================
+//I hate this
 class CodeEditor : public QPlainTextEdit {
     Q_OBJECT
 
@@ -65,9 +63,7 @@ private:
     QString filePath_;
 };
 
-// ============================================================
-// Custom Exit Dialog (QDialog + QTableWidget)
-// ============================================================
+//this one is custom exit dialog, I guess
 class UnsavedChangesDialog : public QDialog {
     Q_OBJECT
 
@@ -127,9 +123,7 @@ private:
     ResultAction resultAction_;
 };
 
-// ============================================================
-// MainWindow
-// ============================================================
+//And this one is main window, xml is useful tho
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
@@ -251,7 +245,7 @@ private slots:
     void closeAll() {
         while (tabs_->count() > 0) {
             if (!closeTabAt(0)) {
-                break; // User cancelled
+                break; // cancellation here
             }
         }
     }
@@ -293,7 +287,7 @@ private:
     }
 
     void setupDocks() {
-        // 1. File Explorer Dock (QDockWidget + QFileSystemModel)
+        //File Explorer Dock with QDockWidget and QFileSystemModel
         fileExplorerDock_ = new QDockWidget("Проводник", this);
         fileSystemModel_ = new QFileSystemModel(this);
         fileSystemModel_->setRootPath(QDir::homePath());
@@ -314,7 +308,7 @@ private:
         fileExplorerDock_->setWidget(treeView);
         addDockWidget(Qt::LeftDockWidgetArea, fileExplorerDock_);
 
-        // 2. Open Documents Dock (QDockWidget + QStringListModel)
+        //Open Documents Dock (QDockWidget + QStringListModel)
         openDocsDock_ = new QDockWidget("Открытые документы", this);
         openDocsModel_ = new QStringListModel(this);
         openDocsView_ = new QListView(openDocsDock_);
@@ -332,7 +326,7 @@ private:
     }
 
     void setupActionsAndMenus() {
-        // --- Файл ---
+        //this one deals with file
         QMenu* fileMenu = menuBar()->addMenu("&Файл");
 
         newAct_ = fileMenu->addAction(QIcon(":/icons/new.xpm"), "&Новый", this, &MainWindow::newDocument);
@@ -363,7 +357,7 @@ private:
         QAction* exitAct = fileMenu->addAction("В&ыход", this, &QWidget::close);
         exitAct->setShortcut(QKeySequence::Quit);
 
-        // --- Правка ---
+        //this one is folder
         QMenu* editMenu = menuBar()->addMenu("&Правка");
 
         QAction* cutAct = editMenu->addAction("&Вырезать", this, [this]() {
@@ -388,7 +382,7 @@ private:
         });
         selectAllAct->setShortcut(QKeySequence::SelectAll);
 
-        // --- Вид ---
+        // view
         QMenu* viewMenu = menuBar()->addMenu("&Вид");
 
         QAction* toggleExplorerAct = fileExplorerDock_->toggleViewAction();
