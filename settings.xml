@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings>
+    <syntaxes>
+        <syntax id="cpp" name="Язык программирования C++" ext_list="cpp,h,hpp,cc,cxx">
+            <!-- Ключевые слова -->
+            <rule>
+                <pattern value="\b(class|struct|int|double|float|void|char|bool|const|static|return|if|else|for|while|switch|case|break|continue|public|private|protected|virtual|override|template|typename|namespace|using|auto|new|delete|nullptr|true|false)\b"/>
+                <format foreground="#00008B" font_weight="75"/>
+            </rule>
+            <!-- Препроцессор -->
+            <rule>
+                <pattern value="#\s*(include|define|ifdef|ifndef|endif|pragma)\b[^\n]*"/>
+                <format foreground="#800080" font_weight="75"/>
+            </rule>
+            <!-- Строковые литералы -->
+            <rule>
+                <pattern value="&quot;[^&quot;\\]*(\\.[^&quot;\\]*)*&quot;"/>
+                <format foreground="#A31515" font_weight="50"/>
+            </rule>
+            <!-- Однострочный комментарий -->
+            <rule>
+                <pattern value="//[^\n]*"/>
+                <format foreground="#008000" font_weight="75"/>
+            </rule>
+        </syntax>
+
+        <syntax id="python" name="Язык программирования Python" ext_list="py">
+            <!-- Ключевые слова -->
+            <rule>
+                <pattern value="\b(class|def|return|if|elif|else|for|while|import|from|as|try|except|with|None|True|False)\b"/>
+                <format foreground="#00008B" font_weight="75"/>
+            </rule>
+            <!-- Однострочный комментарий -->
+            <rule>
+                <pattern value="#[^\n]*"/>
+                <format foreground="#008000" font_weight="75"/>
+            </rule>
+        </syntax>
+    </syntaxes>
+</settings>

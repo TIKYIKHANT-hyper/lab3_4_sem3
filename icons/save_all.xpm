@@ -1,0 +1,23 @@
+/* XPM */
+static const char *save_all_xpm[] = {
+"16 16 4 1",
+"  c None",
+". c #1B4F72",
+"X c #2ECC71",
+"o c #FFFFFF",
+"  ............  ",
+"  .oooooooooo.  ",
+" .............  ",
+" .XXoooooooXX.. ",
+" .XXoooooooXX.X.",
+" .XXoooooooXX.X.",
+" .XXXXXXXXXXX.X.",
+" .XXXXXXXXXXX.X.",
+" .XX.......XX.X.",
+" .XX.ooooo.XX.X.",
+" .XX.ooooo.XX.X.",
+" .XX.ooooo.XX.X.",
+" .XX.......XX.. ",
+" .............  ",
+"                ",
+"                "};
